@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexClips – YouTube to 9:16 Viral Shorts</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #232f46;
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --accent2: #06b6d4;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: rgba(11,15,25,0.92); backdrop-filter: blur(8px); z-index: 10;
+    }
+    .logo {
+      font-size: 1.25rem; font-weight: 800; letter-spacing: 0.3px;
+      background: linear-gradient(90deg, #a78bfa, var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+
+    /* Container */
+    .container { max-width: 960px; margin: 0 auto; padding: 28px 16px 60px; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 26px 0 30px; }
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(124,58,237,0.16); border: 1px solid rgba(124,58,237,0.4);
+      color: #c4b5fd; font-size: 0.8rem; font-weight: 600; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 5vw, 2.7rem); line-height: 1.2; margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto; font-size: 0.98rem; }
+
+    /* Tool Box */
+    .tool-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; margin-top: 24px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .input-row { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 640px) {
+      .input-row { flex-direction: row; }
+    }
+    input[type="url"] {
+      flex: 1; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: #0d1322; color: var(--text); font-size: 0.95rem; outline: none;
+    }
+    input[type="url"]:focus { border-color: var(--accent2); }
+    select {
+      padding: 14px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: #0d1322; color: var(--text); font-size: 0.95rem; outline: none;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #fff; border: none; padding: 14px 20px; border-radius: 12px;
+      font-size: 0.96rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .status { margin-top: 12px; font-size: 0.9rem; color: var(--muted); text-align: center; }
+
+    /* Result Area */
+    #resultArea { display: none; margin-top: 22px; border-top: 1px solid var(--border); padding-top: 20px; }
+    .result-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .result-grid { grid-template-columns: 220px 1fr; } }
+    .preview-card {
+      aspect-ratio: 9 / 16; background: #0d1322; border: 1px solid var(--border);
+      border-radius: 14px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; padding: 14px; color: var(--muted); font-size: 0.85rem;
+    }
+    .preview-card .tag {
+      background: rgba(16,185,129,0.18); color: #6ee7b7; padding: 4px 10px;
+      border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin-bottom: 10px;
+    }
+    .meta-box {
+      background: #0d1322; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .meta-label { font-size: 0.8rem; color: var(--accent2); font-weight: 700; text-transform: uppercase; }
+    .meta-text { font-size: 0.92rem; color: var(--text); white-space: pre-line; }
+    .btn-copy {
+      align-self: flex-start; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; cursor: pointer;
+    }
+
+    /* Sections */
+    .section-title { text-align: center; font-size: 1.5rem; margin: 46px 0 20px; }
+    .grid-3 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Pricing */
+    .price { font-size: 1.9rem; font-weight: 800; margin: 10px 0; }
+    .price span { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+    .card ul { list-style: none; margin: 12px 0 18px; color: var(--muted); font-size: 0.9rem; }
+    .card li { margin-bottom: 6px; }
+    .highlight { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .btn-outline {
+      width: 100%; padding: 11px; border-radius: 10px; border: 1px solid var(--border);
+      background: transparent; color: var(--text); font-weight: 600; cursor: pointer;
+    }
+
+    footer {
+      text-align: center; padding: 24px 16px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">ApexClips</div>
+    <button class="nav-btn" onclick="alert('Step 5 mein Google Login yahan joda jayega!')">Login</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">YouTube to 9:16 Viral Shorts</div>
+      <h1>Lambi Video ko Seconds mein 9:16 Viral Clips banao</h1>
+      <p>Koi bhi YouTube link paste karo — ApexClips apne aap 9:16 vertical clip, Title aur saaf Description taiyaar kar dega.</p>
+
+      <div class="tool-box">
+        <div class="input-row">
+          <input type="url" id="ytUrl" placeholder="YouTube video link yahan paste karo..." />
+          <select id="clipLen">
+            <option value="15">15 sec</option>
+            <option value="30">30 sec</option>
+            <option value="60">60 sec</option>
+          </select>
+          <button class="btn-primary" onclick="generateDemo()">Generate Clips</button>
+        </div>
+        <div class="status" id="statusMsg">Abhi yeh Frontend Demo hai — Step 4 mein isse online server (yt-dlp + ffmpeg) se jodenge.</div>
+
+        <div id="resultArea">
+          <div class="result-grid">
+            <div class="preview-card">
+              <div class="tag">9:16 Preview</div>
+              <strong id="clipTimeLabel">15s Clip Ready</strong>
+              <p style="margin-top:8px;">Backend server judte hi asli video preview aur Download button yahan dikhega.</p>
+            </div>
+            <div class="meta-box">
+              <div>
+                <div class="meta-label">Title</div>
+                <div class="meta-text" id="outTitle">Sample Viral Video Title #shorts</div>
+              </div>
+              <div>
+                <div class="meta-label">Clean Description</div>
+                <div class="meta-text" id="outDesc">Faltu links hatakar saaf description yahan aayega.
+#shorts #viral #apexclips</div>
+              </div>
+              <button class="btn-copy" onclick="copyMeta()">Copy Title & Description</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Features</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Auto 9:16 Crop</h3>
+        <p>YouTube Shorts aur Instagram Reels ke liye seedha vertical 9:16 format.</p>
+      </div>
+      <div class="card">
+        <h3>Smart Viral Moments</h3>
+        <p>Most Replayed data se sabse zyada dekhe gaye hisson ki clips.</p>
+      </div>
+      <div class="card">
+        <h3>Title & Clean Description</h3>
+        <p>Links hata kar saaf description aur copy-ready title ek click mein.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Pricing Plans</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Free</h3>
+        <div class="price">₹0 <span>/ trial</span></div>
+        <ul>
+          <li>✓ 2 free clips</li>
+          <li>✓ 720p (9:16) output</li>
+          <li>✓ Title & Description</li>
+        </ul>
+        <button class="btn-outline" onclick="document.getElementById('ytUrl').focus()">Start Free</button>
+      </div>
+      <div class="card highlight">
+        <h3>Creator Pro</h3>
+        <div class="price">₹49 <span>/ month</span></div>
+        <ul>
+          <li>✓ 30 clips per month</li>
+          <li>✓ Fast cloud processing</li>
+          <li>✓ Clean Description + Hashtags</li>
+        </ul>
+        <button class="btn-primary" style="width:100%;" onclick="alert('Step 5 mein UPI / Razorpay payment yahan joda jayega!')">Buy Plan</button>
+      </div>
+      <div class="card">
+        <h3>Agency</h3>
+        <div class="price">₹99 <span>/ month</span></div>
+        <ul>
+          <li>✓ 80 clips per month</li>
+          <li>✓ Priority queue</li>
+          <li>✓ All clip lengths (15s–60s)</li>
+        </ul>
+        <button class="btn-outline" onclick="alert('Step 5 mein UPI / Razorpay payment yahan joda jayega!')">Buy Plan</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 ApexClips. All rights reserved.
+  </footer>
+
+  <script>
+    function generateDemo() {
+      const url = document.getElementById('ytUrl').value.trim();
+      const len = document.getElementById('clipLen').value;
+      const status = document.getElementById('statusMsg');
+      const result = document.getElementById('resultArea');
+
+      if (!url || (!url.includes('youtube.com') && !url.includes('youtu.be'))) {
+        status.textContent = 'Pehle sahi YouTube video link paste karo.';
+        status.style.color = '#f87171';
+        return;
+      }
+
+      status.style.color = '#94a3b8';
+      status.textContent = 'Link mil gaya! Demo preview taiyaar ho raha hai...';
+
+      setTimeout(() => {
+        document.getElementById('clipTimeLabel').textContent = len + 's Clip Ready (Demo)';
+        document.getElementById('outTitle').textContent = 'Viral Clip (' + len + 's) - Auto Title Here #shorts';
+        document.getElementById('outDesc').textContent =
+          'Source: ' + url.split('?')[0] + '\nClean description bina faltu links ke.\n#shorts #viral #apexclips';
+        result.style.display = 'block';
+        status.style.color = '#6ee7b7';
+        status.textContent = 'Demo preview ready! Agle step mein online backend jodenge.';
+      }, 600);
+    }
+
+    function copyMeta() {
+      const text = document.getElementById('outTitle').textContent + '\n\n' +
+                   document.getElementById('outDesc').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Title aur Description copy ho gaya!');
+      });
+    }
+  </script>
+</body>
+</html>
